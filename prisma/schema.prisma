@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(uuid())
+  name      String
+  email     String
+  avatarUrl String?   @map("avatar_url")
+  bookings  Booking[]
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Barbershop {
+  id          String              @id @default(uuid())
+  name        String
+  phone       String[]
+  address     String
+  description String
+  imageUrl    String              @map("image_url")
+  services    BarbershopService[]
+  createdAt   DateTime            @default(now()) @map("created_at")
+  updatedAt   DateTime            @updatedAt @map("updated_at")
+
+  @@map("barbershops")
+}
+
+model BarbershopService {
+  id           String     @id @default(uuid())
+  name         String
+  description  String
+  imageUrl     String     @map("image_url")
+  price        Decimal    @db.Decimal(10, 2)
+  duration     Int
+  barbershopId String     @map("barbershop_id")
+  barbershop   Barbershop @relation(fields: [barbershopId], references: [id])
+  bookings     Booking[]
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@map("barbershop_services")
+}
+
+model Booking {
+  id                  String            @id @default(uuid())
+  userId              String            @map("user_id")
+  user                User              @relation(fields: [userId], references: [id])
+  barbershopServiceId String            @map("barbershop_service_id")
+  barbershopService   BarbershopService @relation(fields: [barbershopServiceId], references: [id])
+  scheduledAt         DateTime          @map("scheduled_at")
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+
+  @@map("bookings")
+}
