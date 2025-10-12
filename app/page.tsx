@@ -1,7 +1,6 @@
-import { Button } from "./_components/ui/button";
-
+import { Button } from "./_components/ui/button"
 const Home = () => {
-  return <Button>Click me</Button>;
+  return <Button>Click me</Button>
 }
 
-export default Home;
+export default Home
