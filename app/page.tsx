@@ -89,7 +89,7 @@ const Home = async () => {
           <CardContent>
             <p className="flex items-center gap-1 text-sm text-gray-400">
               <Copyright size={12} />
-              2025 - Todos os direitos reservados.{" "}
+              2025 - Todos os direitos reservados.
               <span className="font-bold">WebBarber</span>
             </p>
           </CardContent>
