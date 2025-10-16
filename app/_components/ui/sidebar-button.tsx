@@ -10,7 +10,7 @@ import {
   SheetTrigger,
 } from "./sheet"
 import { quickSearchOptions } from "@/app/_constantes/search"
-import { Avatar, AvatarImage } from "@radix-ui/react-avatar"
+import { Avatar, AvatarImage } from "./avatar"
 import Link from "next/link"
 
 const SiderbarButton = () => {
@@ -28,7 +28,7 @@ const SiderbarButton = () => {
         </SheetHeader>
 
         {/* Perfil */}
-        <div className="flex gap-4 border-b border-solid p-5">
+        <div className="flex items-center gap-4 border-b border-solid p-5">
           <Avatar>
             <AvatarImage className="h-10 w-10 rounded-full" src="/logo.png" />
           </Avatar>
