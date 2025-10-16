@@ -1,8 +1,9 @@
 import { Button } from "@/app/_components/ui/button"
 import PhoneItem from "@/app/_components/ui/phone-item"
 import ServiceItem from "@/app/_components/ui/service-item"
+import SiderbarButton from "@/app/_components/ui/sidebar-button"
 import { db } from "@/app/_lib/prisma"
-import { ChevronLeftIcon, MapPinIcon, MenuIcon, StarIcon } from "lucide-react"
+import { ChevronLeftIcon, MapPinIcon, StarIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -46,9 +47,7 @@ const BarbershopsPage = async ({ params }: BarbershopsPageProps) => {
             </Link>
           </Button>
 
-          <Button size="icon" variant="secondary" asChild>
-            <MenuIcon />
-          </Button>
+          <SiderbarButton />
         </div>
       </div>
 
