@@ -1,4 +1,5 @@
 import { Button } from "@/app/_components/ui/button"
+import PhoneItem from "@/app/_components/ui/phone-item"
 import ServiceItem from "@/app/_components/ui/service-item"
 import { db } from "@/app/_lib/prisma"
 import { ChevronLeftIcon, MapPinIcon, MenuIcon, StarIcon } from "lucide-react"
@@ -51,6 +52,7 @@ const BarbershopsPage = async ({ params }: BarbershopsPageProps) => {
         </div>
       </div>
 
+      {/* Informações Rate */}
       <div className="border-b border-solid p-5">
         <h1 className="mb-3 text-xl font-bold">{barbershop?.name || "-"}</h1>
 
@@ -78,6 +80,13 @@ const BarbershopsPage = async ({ params }: BarbershopsPageProps) => {
           <div className="space-y-3" key={service.id}>
             <ServiceItem key={service.id} service={service} />
           </div>
+        ))}
+      </div>
+
+      {/* Contato */}
+      <div className="space-y-3 p-5">
+        {barbershop.phone.map((phone, index) => (
+          <PhoneItem phone={phone} key={index} />
         ))}
       </div>
     </div>

@@ -1,9 +1,8 @@
-import { Copyright, SearchIcon } from "lucide-react"
+import { SearchIcon } from "lucide-react"
 import { Button } from "./_components/ui/button"
 import Header from "./_components/ui/header"
 import { Input } from "./_components/ui/input"
 import Image from "next/image"
-import { Card, CardContent } from "./_components/ui/card"
 import { db } from "./_lib/prisma"
 import BarbershhopItem from "./_components/ui/barbershop-item"
 import { quickSearchOptions } from "./_constantes/search"
@@ -82,19 +81,6 @@ const Home = async () => {
           </div>
         </div>
       </div>
-
-      {/* Footer */}
-      <footer>
-        <Card>
-          <CardContent>
-            <p className="flex items-center gap-1 text-sm text-gray-400">
-              <Copyright size={12} />
-              2025 - Todos os direitos reservados.
-              <span className="font-bold">WebBarber</span>
-            </p>
-          </CardContent>
-        </Card>
-      </footer>
     </div>
   )
 }
