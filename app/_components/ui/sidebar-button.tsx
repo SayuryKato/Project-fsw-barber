@@ -1,6 +1,12 @@
 import Image from "next/image"
 import { Button } from "./button"
-import { CalendarIcon, HomeIcon, LogOutIcon, MenuIcon } from "lucide-react"
+import {
+  CalendarIcon,
+  HomeIcon,
+  LogInIcon,
+  LogOutIcon,
+  MenuIcon,
+} from "lucide-react"
 import {
   Sheet,
   SheetClose,
@@ -10,8 +16,15 @@ import {
   SheetTrigger,
 } from "./sheet"
 import { quickSearchOptions } from "@/app/_constantes/search"
-import { Avatar, AvatarImage } from "./avatar"
 import Link from "next/link"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "./dialog"
 
 const SiderbarButton = () => {
   return (
@@ -28,15 +41,44 @@ const SiderbarButton = () => {
         </SheetHeader>
 
         {/* Perfil */}
-        <div className="flex items-center gap-4 border-b border-solid p-5">
-          <Avatar>
+        <div className="flex items-center justify-between gap-4 border-b border-solid p-5">
+          <h2 className="font-bold">Olá, faça seu login!</h2>
+
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button>
+                <LogInIcon />
+              </Button>
+            </DialogTrigger>
+
+            <DialogContent className="w-[90%]">
+              <DialogHeader>
+                <DialogTitle>Faça login na plataforma</DialogTitle>
+                <DialogDescription>
+                  Conect-se usando sua conta do Google.
+                </DialogDescription>
+              </DialogHeader>
+
+              <Button variant="outline">
+                <Image
+                  src="/google.svg"
+                  alt="Icon google"
+                  width={18}
+                  height={18}
+                />
+                Google
+              </Button>
+            </DialogContent>
+          </Dialog>
+
+          {/* <Avatar>
             <AvatarImage className="h-10 w-10 rounded-full" src="/logo.png" />
           </Avatar>
 
           <div>
             <p className="font-bold">Sayury Kato</p>
             <p className="text-xs">sayury.kato27@gmail.com</p>
-          </div>
+          </div> */}
         </div>
 
         {/* Menu */}
