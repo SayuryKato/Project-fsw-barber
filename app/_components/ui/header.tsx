@@ -4,7 +4,7 @@ import SiderbarButton from "./sidebar-button"
 
 const Header = () => {
   return (
-    <Card>
+    <Card className="rounded-none">
       <CardContent className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Image

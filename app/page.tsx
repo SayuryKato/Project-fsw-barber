@@ -1,12 +1,11 @@
-import { SearchIcon } from "lucide-react"
 import { Button } from "./_components/ui/button"
 import Header from "./_components/ui/header"
-import { Input } from "./_components/ui/input"
 import Image from "next/image"
 import { db } from "./_lib/prisma"
 import BarbershhopItem from "./_components/ui/barbershop-item"
 import { quickSearchOptions } from "./_constantes/search"
 import BookingItem from "./_components/booking-item"
+import Search from "./_components/ui/search"
 
 const Home = async () => {
   const barbershops = await db.barbershop.findMany({})
@@ -27,12 +26,7 @@ const Home = async () => {
         </div>
 
         {/* Busca */}
-        <div className="flex items-center gap-2">
-          <Input placeholder="Faça sua busca..." />
-          <Button>
-            <SearchIcon />
-          </Button>
-        </div>
+        <Search />
 
         {/* Busca rápida */}
         <div className="flex gap-3 overflow-x-scroll [&::-webkit-scrollbar]:hidden">

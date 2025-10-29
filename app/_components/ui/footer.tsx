@@ -4,7 +4,7 @@ import { Card, CardContent } from "./card"
 const Footer = () => {
   return (
     <footer>
-      <Card>
+      <Card className="rounded-none">
         <CardContent>
           <p className="flex items-center gap-1 text-sm text-gray-400">
             <Copyright size={12} />
