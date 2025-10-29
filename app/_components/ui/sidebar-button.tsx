@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { Button } from "./button"
 import {
-  CalendarIcon,
+  LayoutDashboard,
   HomeIcon,
   LogInIcon,
   LogOutIcon,
@@ -113,26 +113,24 @@ const SiderbarButton = () => {
           </SheetClose>
 
           <Button className="justify-start gap-2" variant="ghost">
-            <CalendarIcon size={18} />
-            Agendamento
+            <LayoutDashboard size={18} />
+            Dashboard
           </Button>
         </div>
 
         <div className="flex flex-col gap-4 border-b border-solid p-5">
           {quickSearchOptions.map((option) => (
-            <Button
-              className="justify-start gap-2"
-              variant="ghost"
-              key={option.label}
-            >
-              <Image
-                src={option.icon}
-                alt={option.label}
-                height={18}
-                width={18}
-              />
-              <p>{option.label}</p>
-            </Button>
+            <SheetClose asChild key={option.label}>
+              <Button className="justify-start gap-2" variant="ghost">
+                <Image
+                  src={option.icon}
+                  alt={option.label}
+                  height={18}
+                  width={18}
+                />
+                <p>{option.label}</p>
+              </Button>
+            </SheetClose>
           ))}
         </div>
 

@@ -5,23 +5,23 @@ interface QuickSearchOptions {
 
 export const quickSearchOptions: QuickSearchOptions[] = [
   {
-    label: "Cabelo",
+    label: "Cliente",
     icon: "/cabelo.svg",
   },
   {
-    label: "Barba",
+    label: "Agendamento",
     icon: "/barba.svg",
   },
   {
-    label: "acabamento",
+    label: "Financeiro",
     icon: "/acabamento.svg",
   },
   {
-    label: "Massagem",
+    label: "Promoção",
     icon: "/massagem.svg",
   },
   {
-    label: "Sobrancelha",
+    label: "Usuários",
     icon: "/sobrancelha.svg",
   },
   {
