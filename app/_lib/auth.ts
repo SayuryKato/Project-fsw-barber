@@ -14,16 +14,13 @@ export const authOptions: AuthOptions = {
   ],
   callbacks: {
     async session({ session, user }) {
-      session.user = {
-        ...session.user,
-        id: user.id,
-      } as {
-        id: string
-        name?: string | null
-        email?: string | null
-        image?: string | null
+      return {
+        ...session,
+        user: {
+          ...session.user,
+          id: user.id,
+        },
       }
-      return session
     },
   },
   secret: process.env.NEXT_AUTH_SECRET,

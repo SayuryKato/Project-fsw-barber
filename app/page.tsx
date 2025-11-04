@@ -20,10 +20,10 @@ const Home = async () => {
       {/* header */}
       <Header />
       <div className="flex flex-col gap-6 p-5">
-        <div>
-          <h2 className="text-xl font-bold">Olá. Sayury!</h2>
+        {/* <div>
+          <h2 className="text-xl font-bold">{data?.user?.name || "Olá, faça seu login!"}</h2>
           <p>Quarta-feira, 15 de Outubro.</p>
-        </div>
+        </div> */}
 
         {/* Busca */}
         <Search />
