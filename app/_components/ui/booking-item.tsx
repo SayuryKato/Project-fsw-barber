@@ -1,6 +1,6 @@
-import { Avatar, AvatarImage } from "./ui/avatar"
-import { Badge } from "./ui/badge"
-import { Card, CardContent } from "./ui/card"
+import { Avatar, AvatarImage } from "./avatar"
+import { Badge } from "./badge"
+import { Card, CardContent } from "./card"
 
 const BookingItem = () => {
   return (

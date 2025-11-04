@@ -77,7 +77,11 @@ const BarbershopsPage = async ({ params }: BarbershopsPageProps) => {
         <h2 className="text-xs font-bold text-gray-400 uppercase">Serviços</h2>
         {barbershop.services.map((service) => (
           <div className="space-y-3" key={service.id}>
-            <ServiceItem key={service.id} service={service} />
+            <ServiceItem
+              key={service.id}
+              service={service}
+              barbershop={barbershop}
+            />
           </div>
         ))}
       </div>

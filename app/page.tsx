@@ -4,7 +4,7 @@ import Image from "next/image"
 import { db } from "./_lib/prisma"
 import BarbershhopItem from "./_components/ui/barbershop-item"
 import { quickSearchOptions } from "./_constantes/search"
-import BookingItem from "./_components/booking-item"
+import BookingItem from "./_components/ui/booking-item"
 import Search from "./_components/ui/search"
 
 const Home = async () => {
